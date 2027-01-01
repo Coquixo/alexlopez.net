@@ -1,0 +1,148 @@
+---
+import '../styles/fonts.css';
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import photo from '../assets/alex.jpg';
+import { person, companies, software } from '../data/profile';
+import { texts, languages, pathOf, type Lang } from '../i18n';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = texts[lang];
+const current = languages.find((item) => item.code === lang)!;
+const site = Astro.site!.href;
+const url = new URL(pathOf(lang), site).href;
+const mailto = `mailto:${person.email}`;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  url: site,
+  email: mailto,
+  address: { '@type': 'PostalAddress', addressCountry: 'ES' },
+  sameAs: [person.linkedin, person.github],
+};
+---
+<!doctype html>
+<html lang={current.tag} dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{person.shortName}</title>
+    <meta name="description" content={t.description} />
+    <meta name="theme-color" content="#0b0d12" />
+    <link rel="canonical" href={url} />
+    {languages.map((item) => <link rel="alternate" hreflang={item.tag} href={new URL(pathOf(item.code), site).href} />)}
+    <link rel="alternate" hreflang="x-default" href={site} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={person.shortName} />
+    <meta property="og:description" content={t.description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/og.png', site).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline define:vars={{ lang, paths: Object.fromEntries(languages.map((item) => [item.code, pathOf(item.code)])) }}>
+      document.documentElement.classList.add('js');
+      // Every new session starts in English. Once a language is chosen, the root keeps it until the tab closes.
+      try {
+        const saved = sessionStorage.getItem('lang');
+        if (lang === 'en' && saved && saved !== 'en' && paths[saved]) location.replace(paths[saved] + location.hash);
+        else if (lang !== 'en') sessionStorage.setItem('lang', lang);
+      } catch {}
+    </script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#about">{t.skip}</a>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="#intro">{person.shortName}</a>
+        <nav aria-label={t.menu.sections}>
+          <a href="#about">{t.menu.about}</a>
+          <a href="#experience">{t.menu.experience}</a>
+          {software.length > 0 && <a href="#software">{t.menu.software}</a>}
+          <a href="#find">{t.menu.find}</a>
+        </nav>
+        <details class="languages">
+          <summary aria-label={`${t.menu.language}: ${current.name}`}><span lang={current.tag}>{current.name}</span></summary>
+          <ul>
+            {languages.map((item) => (
+              <li><a href={pathOf(item.code)} lang={item.tag} hreflang={item.tag} data-lang={item.code} aria-current={item.code === lang ? 'true' : undefined}><bdi>{item.name}</bdi></a></li>
+            ))}
+          </ul>
+        </details>
+      </div>
+    </header>
+
+    <main>
+      <div id="intro" class="wrap">
+        <div>
+          <h1>{person.shortName}</h1>
+          <p class="statement">{t.intro}</p>
+          <p class="ways"><a class="button" href={person.cv} download="Alex_Lopez_CV.pdf">{t.cv}</a><a href={person.linkedin}>LinkedIn</a><a href={person.github}>GitHub</a><a href={mailto}>{t.email}</a></p>
+        </div>
+        <canvas id="portrait" role="img" aria-label={t.portrait}></canvas>
+      </div>
+
+      <section id="about" class="wrap">
+        <div class="about">
+          <Image src={photo} alt={t.photo} widths={[400, 800, 1100]} sizes="(max-width: 700px) 90vw, 520px" />
+          <div>
+            <h2>{t.menu.about}</h2>
+            {t.about.map((text) => <p>{text}</p>)}
+          </div>
+        </div>
+      </section>
+
+      <section id="experience" class="wrap">
+        <h2>{t.menu.experience}</h2>
+        <div class="experience">
+          <div role="tablist" aria-label={t.menu.companies}>
+            {companies.map((item, i) => (
+              <button role="tab" id={`tab-${i}`} aria-controls={`panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} data-shape={item.shape}>{item.name}</button>
+            ))}
+          </div>
+          <div class="panels">
+            {companies.map((item, i) => (
+              <div class="panel" role="tabpanel" id={`panel-${i}`} aria-labelledby={`tab-${i}`} data-off={i ? '' : undefined}>
+                <h3>{item.name}</h3>
+                <p class="role">{t.jobs[item.id].role}</p>
+                <p class="when">{t.jobs[item.id].line}</p>
+                {t.jobs[item.id].text.map((text) => <p>{text}</p>)}
+              </div>
+            ))}
+          </div>
+          <canvas id="drawing" aria-hidden="true"></canvas>
+        </div>
+      </section>
+
+      {software.length > 0 && (
+        <section id="software" class="wrap">
+          <h2>{t.menu.software}</h2>
+          <ul class="software">
+            {software.map((item) => (
+              <li>
+                <h3>{item.name}</h3>
+                <div><p>{item.text[lang] ?? item.text.en}</p><p class="tech">{item.tech}</p></div>
+                <p class="code">{item.links.map(([label, link]) => <a href={link} aria-label={`${item.name}: ${label} on GitHub`}>{label}</a>)}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </main>
+
+    <footer id="find">
+      <div class="wrap">
+        <h2>{t.menu.find}</h2>
+        <ul>
+          <li><a href={person.linkedin}>LinkedIn</a></li>
+          <li><a href={person.github}>GitHub</a></li>
+          <li><a href={mailto} dir="ltr">{person.email}</a></li>
+          <li><a href={person.cv} download="Alex_Lopez_CV.pdf">{t.cv}</a></li>
+        </ul>
+        <p><bdi>{person.name}</bdi> · {t.country}</p>
+      </div>
+    </footer>
+    <script>import '../client/main';</script>
+  </body>
+</html>

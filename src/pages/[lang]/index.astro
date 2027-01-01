@@ -1,29 +1,8 @@
 ---
+import Home from '../../components/Home.astro';
+import { languages } from '../../i18n';
 
-import {default_lang, useTranslations} from '../../locales/index'
-export async function getStaticPaths() {
-  return [
-    { params: { lang: 'en' } },
-    { params: { lang: 'es' } },
-  ];
-}
-
-const lang = Astro.params.lang ;
-const t = useTranslations(lang)
-
-
+export const getStaticPaths = () =>
+  languages.filter((item) => item.code !== 'en').map((item) => ({ params: { lang: item.code }, props: { lang: item.code } }));
 ---
-
-<html lang={lang} >
-  <head>
-    <title>{t('profile.welcome')}</title>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" href="/favicon.ico" />
-  </head>
-  <body>
-
-    <h1>{t('profile.welcome')}</h1>
-
-  </body>
-</html>
+<Home lang={Astro.props.lang} />
