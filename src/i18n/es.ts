@@ -4,15 +4,15 @@ const es: Texts = {
   description: 'Alex Lopez, de España. Software para aerolíneas y hoteles, liderazgo de equipos y un proyecto empresarial propio.',
   skip: 'Ir al contenido',
   menu: { about: 'Sobre mí', experience: 'Experiencia', software: 'Software', find: 'Contacto', sections: 'Secciones', language: 'Idioma', companies: 'Empresas' },
-  intro: 'Creo software para aerolíneas y hoteles, he liderado un equipo de desarrollo y una vez construí un rig de minería de Ethereum con dos socios.',
+  intro: 'Creo software para aerolíneas y hoteles, he liderado un equipo de desarrollo y construí un rig de minería de Ethereum con dos socios.',
   portrait: 'Retrato de Alex dibujado con pequeñas líneas de luz',
   photo: 'Alex mirando las colinas al atardecer',
   cv: 'Descargar CV (en inglés)',
   email: 'Correo',
   country: 'España',
   about: [
-    'Vivo en España. El español y el catalán son mis lenguas maternas, y trabajo con soltura en inglés.',
-    'Mi trabajo se mueve entre el código, la infraestructura en la nube y las personas. También uso de forma práctica herramientas de IA, sobre todo Claude.',
+    'Vivo en España. Me encanta el software y me encanta trabajar viajando. También me interesan la tecnología, la economía y los deportes de velocidad.',
+    'Mi trabajo se mueve entre el código, la infraestructura en la nube y las personas. También trabajo con hardware.',
   ],
   jobs: {
     nextflow: {

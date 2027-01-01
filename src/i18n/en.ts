@@ -2,15 +2,15 @@ const en = {
   description: 'Alex Lopez, from Spain. Software for airlines and hotels, team leadership and a venture of his own.',
   skip: 'Skip to content',
   menu: { about: 'About', experience: 'Experience', software: 'Software', find: 'Find me', sections: 'Sections', language: 'Language', companies: 'Companies' },
-  intro: 'I build software for airlines and hotels, I have led a development team, and I once built an Ethereum mining rig with two partners.',
+  intro: 'I build software for airlines and hotels, I have led a development team, and I built an Ethereum mining rig with two partners.',
   portrait: 'Portrait of Alex drawn with short lines of light',
   photo: 'Alex looking out over the hills at sunset',
   cv: 'Download CV',
   email: 'Email',
   country: 'Spain',
   about: [
-    'I am based in Spain. Spanish and Catalan are my native languages, and I work comfortably in English.',
-    'My work moves between code, cloud infrastructure and people. I also work hands-on with AI tools, mainly Claude.',
+    'I am based in Spain. I love software, and I love working while I travel. I am also interested in technology, economics and high-speed sports.',
+    'My work moves between code, cloud infrastructure and people. I also work with hardware.',
   ],
   jobs: {
     nextflow: {

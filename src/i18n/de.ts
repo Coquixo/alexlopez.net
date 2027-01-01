@@ -11,8 +11,8 @@ const de: Texts = {
   email: 'E-Mail',
   country: 'Spanien',
   about: [
-    'Ich lebe in Spanien. Spanisch und Katalanisch sind meine Muttersprachen, und ich arbeite sicher auf Englisch.',
-    'Meine Arbeit bewegt sich zwischen Code, Cloud-Infrastruktur und Menschen. Außerdem arbeite ich praktisch mit KI-Werkzeugen, vor allem mit Claude.',
+    'Ich lebe in Spanien. Ich liebe Software, und ich liebe es, auf Reisen zu arbeiten. Außerdem interessiere ich mich für Technologie, Wirtschaft und Geschwindigkeitssport.',
+    'Meine Arbeit bewegt sich zwischen Code, Cloud-Infrastruktur und Menschen. Ich arbeite auch mit Hardware.',
   ],
   jobs: {
     nextflow: {
