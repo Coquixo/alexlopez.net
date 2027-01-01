@@ -56,7 +56,7 @@ const jsonLd = {
     <header>
       <div class="wrap">
         <a class="brand" href="#intro">{person.shortName}</a>
-        <nav aria-label={t.menu.sections}>
+        <nav id="sections" aria-label={t.menu.sections}>
           <a href="#about">{t.menu.about}</a>
           <a href="#experience">{t.menu.experience}</a>
           {software.length > 0 && <a href="#software">{t.menu.software}</a>}
@@ -70,6 +70,7 @@ const jsonLd = {
             ))}
           </ul>
         </details>
+        <button class="menu" aria-label={t.menu.sections} aria-controls="sections" aria-expanded="false"></button>
       </div>
     </header>
 
@@ -78,7 +79,7 @@ const jsonLd = {
         <div>
           <h1>{person.shortName}</h1>
           <p class="statement">{t.intro}</p>
-          <p class="ways"><a class="button" href={person.cv} download="Alex_Lopez_CV.pdf">{t.cv}</a><a href={person.linkedin}>LinkedIn</a><a href={person.github}>GitHub</a><a href={mailto}>{t.email}</a></p>
+          <p class="ways"><a class="button" href={person.cv} download="Alex_Lopez_CV.pdf">{t.cv}</a><span><a href={person.linkedin}>LinkedIn</a><a href={person.github}>GitHub</a><a href={mailto}>{t.email}</a></span></p>
         </div>
         <canvas id="portrait" role="img" aria-label={t.portrait}></canvas>
       </div>
