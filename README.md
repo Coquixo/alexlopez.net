@@ -19,7 +19,7 @@ Necesita Node 22.12 o posterior.
 - **Colores y estilos:** `src/styles/global.css`
 - **Foto de «About»:** `src/assets/alex.jpg`.
 - **Retrato de la portada:** se genera a partir de otra foto con `scripts/portrait.py`, que explica los pasos.
-- **Idiomas:** la web empieza siempre en inglés. El idioma elegido se guarda en `sessionStorage` hasta cerrar la pestaña.
+- **Idiomas:** la web empieza siempre en inglés. El idioma elegido se guarda en `sessionStorage` hasta cerrar la pestaña. Cada idioma tiene su propia página, pero el menú solo cambia los textos, sin recargar (`src/client/main.ts`).
 
 ## Publicar en Cloudflare
 
