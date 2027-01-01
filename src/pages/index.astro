@@ -7,14 +7,13 @@ import { site, person, intro, experience, software, about } from '../data/profil
 
 const url = Astro.site!.href;
 const mailto = `mailto:${person.email}`;
-const short = (link: string) => link.replace(/^https:\/\/(www\.)?|\/$/g, '');
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: person.name,
   url,
   email: mailto,
-  address: { '@type': 'PostalAddress', addressLocality: person.location, addressCountry: 'ES' },
+  address: { '@type': 'PostalAddress', addressCountry: 'ES' },
   sameAs: [person.linkedin, person.github],
 };
 ---
@@ -38,14 +37,14 @@ const jsonLd = {
     <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   </head>
   <body>
-    <a class="skip" href="#experience">Skip to content</a>
+    <a class="skip" href="#about">Skip to content</a>
     <header>
       <div class="wrap">
         <a class="brand" href="#intro">{person.shortName}</a>
         <nav aria-label="Sections">
+          <a href="#about">About</a>
           <a href="#experience">Experience</a>
           {software.length > 0 && <a href="#software">Software</a>}
-          <a href="#about">About</a>
           <a href="#find">Find me</a>
         </nav>
       </div>
@@ -56,10 +55,20 @@ const jsonLd = {
         <div>
           <h1>{person.shortName}</h1>
           <p class="statement">{intro}</p>
-          <p class="ways"><a href={person.linkedin}>LinkedIn</a><a href={person.github}>GitHub</a><a href={mailto}>Email</a></p>
+          <p class="ways"><a class="button" href={person.cv} download="Alex_Lopez_CV.pdf">Download CV</a><a href={person.linkedin}>LinkedIn</a><a href={person.github}>GitHub</a><a href={mailto}>Email</a></p>
         </div>
         <canvas id="portrait" role="img" aria-label="Portrait of Alex drawn with short lines of light"></canvas>
       </div>
+
+      <section id="about" class="wrap">
+        <div class="about">
+          <Image src={photo} alt="Alex looking out over the hills at sunset" widths={[400, 800, 1100]} sizes="(max-width: 700px) 90vw, 520px" />
+          <div>
+            <h2>About</h2>
+            {about.map((text) => <p>{text}</p>)}
+          </div>
+        </div>
+      </section>
 
       <section id="experience" class="wrap">
         <h2>Experience</h2>
@@ -96,27 +105,18 @@ const jsonLd = {
           </ul>
         </section>
       )}
-
-      <section id="about" class="wrap">
-        <div class="about">
-          <Image src={photo} alt="Alex looking out over the hills at sunset" widths={[400, 800, 1100]} sizes="(max-width: 700px) 90vw, 520px" />
-          <div>
-            <h2>About</h2>
-            {about.map((text) => <p>{text}</p>)}
-          </div>
-        </div>
-      </section>
     </main>
 
     <footer id="find">
       <div class="wrap">
         <h2>Find me</h2>
-        <ul class="find">
-          <li><a href={person.linkedin}><b>LinkedIn</b><span>{short(person.linkedin)}</span></a></li>
-          <li><a href={person.github}><b>GitHub</b><span>{short(person.github)}</span></a></li>
-          <li><a href={mailto}><b>Email</b><span>{person.email}</span></a></li>
+        <ul>
+          <li><a href={person.linkedin}>LinkedIn</a></li>
+          <li><a href={person.github}>GitHub</a></li>
+          <li><a href={mailto}>{person.email}</a></li>
+          <li><a href={person.cv} download="Alex_Lopez_CV.pdf">Download CV</a></li>
         </ul>
-        <p class="sign">{person.name}, {person.location}</p>
+        <p>{person.name}, {person.location}</p>
       </div>
     </footer>
     <script>import '../client/main';</script>

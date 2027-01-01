@@ -5,3 +5,6 @@
 
 /_astro/*
   Cache-Control: public, max-age=31536000, immutable
+
+/alex-lopez-cv.pdf
+  Cache-Control: public, max-age=3600

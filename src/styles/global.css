@@ -35,8 +35,10 @@ nav { display: flex; gap: 30px; }
 #intro { min-height: min(100svh, 900px); padding-top: 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 h1 { font-size: clamp(50px, 7.2vw, 92px); line-height: 1; white-space: nowrap; }
 .statement { margin-top: 26px; max-width: 26em; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.45; }
-.ways { display: flex; flex-wrap: wrap; gap: 6px 32px; margin-top: 34px; }
+.ways { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; margin-top: 34px; }
 .ways a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+a.button { padding: 0 24px; min-height: 50px; background: var(--ice); color: var(--ground); text-decoration: none; transition: background-color .2s; }
+a.button:hover { background: var(--white); }
 #portrait, #drawing { aspect-ratio: 170 / 189; touch-action: pan-y; }
 #portrait { width: min(100%, 70svh, 610px); justify-self: end; }
 
@@ -80,13 +82,12 @@ h3 { font-size: clamp(25px, 2.4vw, 31px); }
 .about p + p { margin-top: 20px; }
 
 /* Find me */
-footer { margin-top: 150px; background: var(--raised); }
-footer .wrap { padding-block: 88px 36px; }
-.find { border-top: 1px solid var(--line); }
-.find a { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 24px; padding: 22px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-.find b { font: 500 clamp(25px, 3vw, 36px)/1.2 var(--head); }
-.find span { color: var(--text); overflow-wrap: anywhere; }
-.sign { margin-top: 56px; font-size: 16px; }
+footer { margin-top: 130px; background: var(--raised); }
+footer .wrap { padding-block: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 40px; }
+footer h2 { margin: 0; font-size: 24px; }
+footer ul { display: flex; flex-wrap: wrap; gap: 0 30px; }
+footer li a { display: inline-flex; align-items: center; min-height: 44px; }
+footer p { margin-left: auto; font-size: 16px; }
 
 .lost { min-height: 100svh; display: grid; place-content: center; justify-items: start; gap: 20px; padding: 28px; }
 .lost h1 { font-size: clamp(32px, 7vw, 64px); }
@@ -110,7 +111,8 @@ footer .wrap { padding-block: 88px 36px; }
   #portrait { order: -1; width: min(100%, 38svh); justify-self: center; }
   h1 { font-size: clamp(46px, 15vw, 72px); }
   .statement { margin-top: 18px; }
-  .ways { margin-top: 20px; }
+  .ways { margin-top: 20px; gap: 6px 30px; }
+  a.button { width: 100%; justify-content: center; margin-bottom: 4px; }
   section { padding-top: 100px; }
   h2 { margin-bottom: 32px; }
   .experience { display: flex; flex-direction: column; align-items: stretch; gap: 28px; }
@@ -118,10 +120,11 @@ footer .wrap { padding-block: 88px 36px; }
   [role=tab], [role=tab][aria-selected=true] { border: 1px solid var(--line); min-height: 52px; padding: 0 12px; font-size: 18px; }
   #drawing { width: 190px; align-self: center; order: 1; }
   .panels { order: 2; }
+  .js .panel[data-off] { display: none; }
   .software > li, .about { grid-template-columns: minmax(0, 1fr); }
   .code { justify-content: flex-start; }
-  footer { margin-top: 100px; }
-  footer .wrap { padding-block: 64px 28px; }
+  footer { margin-top: 90px; }
+  footer p { margin-left: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

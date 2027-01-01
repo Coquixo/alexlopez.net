@@ -2,16 +2,18 @@
 export const site = {
   title: 'Alex Lopez',
   description:
-    'Alex Lopez, from Palma de Mallorca. Software for airlines and hotels, team leadership and projects of his own.',
+    'Alex Lopez, from Spain. Software for airlines and hotels, team leadership and projects of his own.',
 };
 
 export const person = {
   name: 'Alex Marcelo Lopez Quiroga',
   shortName: 'Alex Lopez',
-  location: 'Palma de Mallorca',
+  location: 'Spain',
   email: 'contact@alexlopez.net',
   linkedin: 'https://www.linkedin.com/in/alex-marcelo-lopez-quiroga5555/',
   github: 'https://github.com/Coquixo',
+  // public/alex-lopez-cv.pdf. This copy leaves out the phone number on purpose.
+  cv: '/alex-lopez-cv.pdf',
 };
 
 export const intro =
@@ -67,6 +69,6 @@ type Project = { name: string; text: string; tech: string; links: [label: string
 export const software: Project[] = [];
 
 export const about = [
-  'I am based in Palma de Mallorca. Spanish and Catalan are my native languages, and I work comfortably in English.',
+  'I am based in Spain. Spanish and Catalan are my native languages, and I work comfortably in English.',
   'My work moves between code, cloud infrastructure and people. I also work hands-on with AI tools, mainly Claude.',
 ];

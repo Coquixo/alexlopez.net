@@ -14,6 +14,7 @@ Necesita Node 22.12 o posterior.
 
 - **Textos:** `src/data/profile.ts`
 - **Proyectos:** añádelos a la lista `software` de ese mismo archivo. La sección «Software» aparece sola en cuanto hay uno.
+- **Currículum:** sustituye `public/alex-lopez-cv.pdf` por la versión nueva, sin el teléfono.
 - **Colores y estilos:** `src/styles/global.css`
 - **Foto:** `src/assets/alex.jpg`. Si la cambias, regenera el retrato de la portada con `scripts/portrait.py`.
 
@@ -24,3 +25,7 @@ Necesita Node 22.12 o posterior.
 **Desde tu ordenador:** `npm run deploy` y acepta el inicio de sesión.
 
 Después añade `alexlopez.net` como dominio personalizado en los ajustes del proyecto en Cloudflare.
+
+## Descargas y abuso
+
+La web y el PDF son archivos estáticos: no se ejecuta ningún Worker (`wrangler.jsonc` no tiene `main`), y Cloudflare no cobra por sus peticiones ni por el tráfico. No añadas `run_worker_first`, porque haría que las descargas consumieran la cuota de Workers.
