@@ -1,7 +1,7 @@
 import type { Texts } from './en';
 
 const zh: Texts = {
-  description: 'Alex Lopez，来自西班牙。为航空公司和酒店开发软件，带领过开发团队，也曾与合伙人共同创业。',
+  description: 'Alex López，来自西班牙。为航空公司和酒店开发软件，带领过开发团队，也曾与合伙人共同创业。',
   skip: '跳到正文',
   menu: { about: '关于我', experience: '经历', software: '软件项目', find: '联系我', sections: '页面导航', language: '语言', companies: '公司' },
   intro: '我为航空公司和酒店开发软件，一路走来也带领过开发团队，并搭建了以太坊矿机。',

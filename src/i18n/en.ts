@@ -1,5 +1,5 @@
 const en = {
-  description: 'Alex Lopez, from Spain. Software for airlines and hotels, team leadership and a venture of his own.',
+  description: 'Alex López, from Spain. Software for airlines and hotels, team leadership and a venture of his own.',
   skip: 'Skip to content',
   menu: { about: 'About', experience: 'Experience', software: 'Software', find: 'Find me', sections: 'Sections', language: 'Language', companies: 'Companies' },
   intro: 'I build software for airlines and hotels. Along the way, I have led a development team and built an Ethereum mining rig.',
