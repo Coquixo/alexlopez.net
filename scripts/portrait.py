@@ -1,31 +1,52 @@
-"""Regenerates src/data/portrait.json from the photo.
+"""Regenerates src/data/portrait.json from a photo and a mask of the person.
 
-pip install numpy pillow scipy
-python scripts/portrait.py src/assets/alex.jpg src/data/portrait.json
+pip install numpy pillow scipy "rembg[cpu]"
+rembg i -om -m u2net_human_seg photo.png mask.png
+python scripts/portrait.py photo.png mask.png src/data/portrait.json
 """
-import sys,json,numpy as np
+import json
+import sys
+import numpy as np
 from PIL import Image
 from scipy import ndimage as N
-im=Image.open(sys.argv[1]).convert('RGB').crop((470,0,1179,790))
-a=np.asarray(im).astype(float); L=a@[.299,.587,.114]
-m=N.gaussian_filter(L,1.5)<118
-m=N.binary_closing(m,iterations=4)
-l,n=N.label(m); s=N.sum(m,l,range(1,n+1)); m=l==(np.argmax(s)+1); m=N.binary_fill_holes(m)
-W=170; H=round(W*a.shape[0]/a.shape[1])
-# lift local contrast so the eyes, nose and beard stay readable
-fl=np.where(m,L,0); near=N.gaussian_filter(fl,45)/np.maximum(N.gaussian_filter(m.astype(float),45),.05)
-L=L*.55+(N.gaussian_filter(L,2)-near)*1.5+60
-g=Image.fromarray(np.clip(L,0,255).astype('uint8')).resize((W,H),Image.LANCZOS)
-mk=np.asarray(Image.fromarray((m*255).astype('uint8')).resize((W,H)))>128
-g=np.asarray(g).astype(float); v=g[mk]; lo,hi=np.percentile(v,[4,98.5]); b=np.clip((g-lo)/(hi-lo),0,1)**.9
-segs=[]
-for y in range(0,H-2,2):
-    fade=min(1,(H-y)/40)
-    x=0
-    while x<W:
-        if mk[y,x]:
-            n=int(round(1+b[y,x]*5)); n2=0
-            while n2<n and x+n2<W and mk[y,x+n2]: n2+=1
-            q=b[y,x:x+n2].mean()*fade; segs+=[x,y,n2,int(round(q*9))]; x+=n2+1
-        else: x+=1
-json.dump({"w":W,"h":H,"segments":segs},open(sys.argv[2],'w'),separators=(',',':'))
+
+CROP = (150, 0, 1110, 1067)  # left, top, right, bottom in the photo
+W, H = 220, 245
+
+photo = np.asarray(Image.open(sys.argv[1]).convert('L').crop(CROP)).astype(float)
+mask = np.asarray(Image.open(sys.argv[2]).convert('L').crop(CROP)).astype(float) / 255
+
+# strengthen small shadows so the eyes, nose, mouth and beard stay readable
+def near(radius):
+    return N.gaussian_filter(photo * mask, radius) / np.maximum(N.gaussian_filter(mask, radius), .05)
+
+
+fine = N.gaussian_filter(photo, 1.5)
+light = np.minimum(photo, 205) + (fine - near(16)) * 1.9 + (fine - near(45)) * .5
+mask = N.grey_erosion(mask, size=(7, 7))  # drop the rim where the backdrop shows through the hair
+
+
+def shrink(a):
+    return np.asarray(Image.fromarray(a.astype('float32')).resize((W, H), Image.LANCZOS))
+
+
+light, inside = shrink(light), shrink(mask) > .5
+low, high = np.percentile(light[inside], [6, 96])
+tone = np.clip((light - low) / (high - low), 0, 1) ** 1.25
+
+segments = []
+for y in range(0, H - 2, 2):
+    fade = min(1, (H - y) / 50)
+    x = 0
+    while x < W:
+        if not inside[y, x]:
+            x += 1
+            continue
+        most = round(1 + tone[y, x] * 5)
+        n = 1
+        while n < most and x + n < W and inside[y, x + n] and abs(tone[y, x + n] - tone[y, x]) < .16:
+            n += 1
+        segments += [x, y, n, round(float(tone[y, x:x + n].mean() * fade) * 9)]
+        x += n + 1
+json.dump({'w': W, 'h': H, 'segments': segments}, open(sys.argv[3], 'w'), separators=(',', ':'))
+print(len(segments) // 4, 'dashes')

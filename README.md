@@ -12,11 +12,14 @@ npm run build    # genera la web en dist/
 
 Necesita Node 22.12 o posterior.
 
-- **Textos:** `src/data/profile.ts`
-- **Proyectos:** añádelos a la lista `software` de ese mismo archivo. La sección «Software» aparece sola en cuanto hay uno.
+- **Textos:** `src/i18n/en.ts` y un archivo igual por idioma (`es`, `de`, `zh`, `ar`). Si falta un texto en alguno, TypeScript avisa.
+- **Datos comunes:** `src/data/profile.ts` (enlaces, empresas y proyectos).
+- **Proyectos:** añádelos a la lista `software` de `src/data/profile.ts`. La sección «Software» aparece sola en cuanto hay uno.
 - **Currículum:** sustituye `public/alex-lopez-cv.pdf` por la versión nueva, sin el teléfono.
 - **Colores y estilos:** `src/styles/global.css`
-- **Foto:** `src/assets/alex.jpg`. Si la cambias, regenera el retrato de la portada con `scripts/portrait.py`.
+- **Foto de «About»:** `src/assets/alex.jpg`.
+- **Retrato de la portada:** se genera a partir de otra foto con `scripts/portrait.py`, que explica los pasos.
+- **Idiomas:** la web empieza siempre en inglés. El idioma elegido se guarda en `sessionStorage` hasta cerrar la pestaña.
 
 ## Publicar en Cloudflare
 

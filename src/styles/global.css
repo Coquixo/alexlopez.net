@@ -21,15 +21,30 @@ a:hover { color: var(--ice); }
 img, svg, canvas { display: block; max-width: 100%; }
 img { height: auto; }
 .wrap { max-width: 1200px; margin-inline: auto; padding-inline: 28px; }
-.skip { position: absolute; left: -999px; }
-.skip:focus { left: 16px; top: 16px; z-index: 20; background: var(--ground); padding: 12px; }
+.skip { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; }
+.skip:focus { clip-path: none; width: auto; height: auto; top: 12px; inset-inline-start: 16px; z-index: 20; background: var(--ground); padding: 12px; }
+
+/* Chinese uses the system's own fonts; Arabic has its own, loaded only on that page. */
+:lang(zh) { --head: Saira, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
+html:lang(zh) body { font-family: Barlow, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; line-height: 1.75; }
+:lang(ar) { --head: Saira, 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif; }
+html:lang(ar) body { font-family: Barlow, 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif; line-height: 1.75; }
+html:lang(ar) :is(h2, h3) { line-height: 1.35; }
 
 /* Navigation */
 header { position: fixed; inset: 0 0 auto; z-index: 10; background: var(--ground); }
 header .wrap { height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 header a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size: 17px; }
 .brand { font: 600 19px var(--head); white-space: nowrap; }
-nav { display: flex; gap: 30px; }
+nav { display: flex; gap: 30px; margin-inline-start: auto; }
+.languages { position: relative; }
+.languages summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; color: var(--white); font-size: 17px; white-space: nowrap; }
+.languages summary::-webkit-details-marker { display: none; }
+.languages summary::after { content: ''; width: 7px; height: 7px; border: solid var(--ice); border-width: 0 2px 2px 0; rotate: 45deg; translate: 0 -2px; }
+.languages[open] summary::after { rotate: 225deg; translate: 0 2px; }
+.languages ul { position: absolute; top: 100%; inset-inline-end: 0; min-width: 160px; padding: 8px 0; background: var(--raised); border: 1px solid var(--line); }
+.languages li a { display: flex; padding: 0 20px; }
+.languages li a[aria-current] { color: var(--ice); }
 
 /* Intro */
 #intro { min-height: min(100svh, 900px); padding-top: 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
@@ -40,6 +55,7 @@ h1 { font-size: clamp(50px, 7.2vw, 92px); line-height: 1; white-space: nowrap; }
 a.button { padding: 0 24px; min-height: 50px; background: var(--ice); color: var(--ground); text-decoration: none; transition: background-color .2s; }
 a.button:hover { background: var(--white); }
 #portrait, #drawing { aspect-ratio: 170 / 189; touch-action: pan-y; }
+#portrait { aspect-ratio: 220 / 245; }
 #portrait { width: min(100%, 70svh, 610px); justify-self: end; }
 
 /* Sections */
@@ -51,10 +67,10 @@ h2 { font-size: clamp(36px, 4.6vw, 58px); margin-bottom: 52px; }
 [role=tablist] { display: grid; border-top: 1px solid var(--line); }
 [role=tab] {
   appearance: none; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--text); cursor: pointer;
-  min-height: 64px; padding: 0 14px 0 0; text-align: left; font: 500 21px/1.2 var(--head); transition: color .2s, padding .25s, background-color .2s;
+  min-height: 64px; padding: 0; padding-inline-end: 14px; text-align: start; font: 500 21px/1.2 var(--head); transition: color .2s, padding .25s, background-color .2s;
 }
 [role=tab]:hover { color: var(--white); }
-[role=tab][aria-selected=true] { color: var(--ground); background: var(--ice); padding-left: 16px; }
+[role=tab][aria-selected=true] { color: var(--ground); background: var(--ice); padding-inline-start: 16px; }
 html:not(.js) [role=tablist], html:not(.js) #drawing { display: none; }
 html:not(.js) .experience { display: block; }
 html:not(.js) .panel + .panel { margin-top: 48px; }
@@ -63,8 +79,9 @@ html:not(.js) .panel + .panel { margin-top: 48px; }
 .js .panel { grid-area: 1 / 1; transition: opacity .35s .1s, translate .35s .1s; }
 .js .panel[data-off] { visibility: hidden; opacity: 0; translate: 0 10px; transition: none; }
 h3 { font-size: clamp(25px, 2.4vw, 31px); }
-.panel .when { margin: 8px 0 22px; color: var(--ice); }
-.panel p + p { margin-top: 16px; }
+.panel .role { margin-top: 8px; color: var(--white); font: 500 21px/1.3 var(--head); }
+.panel .when { margin: 4px 0 22px; color: var(--ice); }
+.panel .when ~ p + p { margin-top: 16px; }
 #drawing { width: 100%; }
 
 /* Software */
@@ -87,7 +104,7 @@ footer .wrap { padding-block: 36px; display: flex; flex-wrap: wrap; align-items:
 footer h2 { margin: 0; font-size: 24px; }
 footer ul { display: flex; flex-wrap: wrap; gap: 0 30px; }
 footer li a { display: inline-flex; align-items: center; min-height: 44px; }
-footer p { margin-left: auto; font-size: 16px; }
+footer p { margin-inline-start: auto; font-size: 16px; }
 
 .lost { min-height: 100svh; display: grid; place-content: center; justify-items: start; gap: 20px; padding: 28px; }
 .lost h1 { font-size: clamp(32px, 7vw, 64px); }
@@ -102,11 +119,12 @@ footer p { margin-left: auto; font-size: 16px; }
 @media (max-width: 700px) {
   body { font-size: 18px; }
   .wrap { padding-inline: 20px; }
-  header .wrap { gap: 12px; }
-  nav { gap: 18px; }
-  header a { font-size: 16px; }
+  header .wrap { gap: 16px; }
+  nav { gap: 10px; }
+  header a { font-size: 15px; white-space: nowrap; }
   .brand { display: none; }
-  nav { width: 100%; justify-content: space-between; }
+  nav { flex: 1; justify-content: space-between; margin: 0; }
+  .languages summary { font-size: 15px; gap: 8px; }
   #intro { grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: center; padding-block: 76px 24px; min-height: 100svh; }
   #portrait { order: -1; width: min(100%, 38svh); justify-self: center; }
   h1 { font-size: clamp(46px, 15vw, 72px); }
@@ -124,7 +142,7 @@ footer p { margin-left: auto; font-size: 16px; }
   .software > li, .about { grid-template-columns: minmax(0, 1fr); }
   .code { justify-content: flex-start; }
   footer { margin-top: 90px; }
-  footer p { margin-left: 0; }
+  footer p { margin-inline-start: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

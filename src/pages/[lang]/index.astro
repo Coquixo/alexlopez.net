@@ -1,0 +1,8 @@
+---
+import Home from '../../components/Home.astro';
+import { languages } from '../../i18n';
+
+export const getStaticPaths = () =>
+  languages.filter((item) => item.code !== 'en').map((item) => ({ params: { lang: item.code }, props: { lang: item.code } }));
+---
+<Home lang={Astro.props.lang} />

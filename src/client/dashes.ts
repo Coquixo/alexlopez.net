@@ -1,10 +1,11 @@
 /* A picture made of short horizontal dashes that assemble, morph, and part around the pointer. */
-export const W = 170;
-export const H = 189;
+/** Size of the sheet that the drawings in shapes.ts use. */
+const SHEET = { w: 170, h: 189 };
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /** Turns a drawing into [x, y, length, tone 0–9] for every dash. */
 export function scan(draw: (c: CanvasRenderingContext2D) => void): number[] {
+  const { w: W, h: H } = SHEET;
   const sheet = new OffscreenCanvas(W, H);
   const c = sheet.getContext('2d', { willReadFrequently: true }) as unknown as CanvasRenderingContext2D;
   draw(c);
@@ -35,11 +36,12 @@ const columns = 8;
 const colours = Array.from({ length: columns * 10 }, (_, i) => {
   const tone = (i % 10) / 9;
   const hue = mix([92, 208, 255], [172, 130, 255], Math.floor(i / 10) / (columns - 1));
-  return { colour: `rgb(${mix(hue, [255, 255, 255], tone * 0.45)})`, alpha: 0.2 + 0.8 * tone };
+  return { colour: `rgb(${mix(hue, [255, 255, 255], tone * 0.45)})`, alpha: 0.26 + 0.74 * tone };
 });
 
-export function dashes(canvas: HTMLCanvasElement, first: number[], capacity = first.length / 4) {
+export function dashes(canvas: HTMLCanvasElement, first: number[], { w: W = SHEET.w, h: H = SHEET.h, capacity = 0 }: { w?: number; h?: number; capacity?: number } = {}) {
   const c = canvas.getContext('2d')!;
+  const reach = W / 7;
   const n = Math.max(capacity, first.length / 4);
   const home = new Float32Array(n * 2);
   const place = new Float32Array(n * 2);
@@ -100,8 +102,8 @@ export function dashes(canvas: HTMLCanvasElement, first: number[], capacity = fi
         const dx = place[k] - pointer.x;
         const dy = place[k + 1] - pointer.y;
         const far = Math.hypot(dx, dy);
-        if (far > 0 && far < 24) {
-          const push = (1 - far / 24) * 1.1;
+        if (far > 0 && far < reach) {
+          const push = (1 - far / reach) * 1.1;
           speed[k] += (dx / far) * push;
           speed[k + 1] += (dy / far) * push;
         }
