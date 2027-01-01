@@ -1,7 +1,7 @@
 // Facts that are the same in every language. The texts live in src/i18n.
 export const person = {
-  name: 'Alex Marcelo Lopez Quiroga',
-  shortName: 'Alex Lopez',
+  name: 'Alex Marcelo López Quiroga',
+  shortName: 'Alex López',
   email: 'contact@alexlopez.net',
   linkedin: 'https://www.linkedin.com/in/alex-marcelo-lopez-quiroga5555/',
   github: 'https://github.com/Coquixo',

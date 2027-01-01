@@ -32,6 +32,19 @@ tabs.forEach((tab, i) => {
 });
 select(0);
 
+/* On small screens the sections sit behind a button. */
+const opener = document.querySelector<HTMLButtonElement>('.menu')!;
+const unfold = (open: boolean) => opener.setAttribute('aria-expanded', String(open));
+const unfolded = () => opener.getAttribute('aria-expanded') === 'true';
+opener.addEventListener('click', () => unfold(!unfolded()));
+// Any click elsewhere closes it, and so does choosing a section.
+document.addEventListener('click', (event) => { if (event.target !== opener) unfold(false); });
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !unfolded()) return;
+  unfold(false);
+  opener.focus();
+});
+
 /*
  * Language menu. Every language is its own page, but changing it here only swaps the words, so the
  * portrait, the chosen company and the scroll position stay. The choice lasts for this browser session.

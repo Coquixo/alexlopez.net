@@ -1,7 +1,7 @@
 import type { Texts } from './en';
 
 const es: Texts = {
-  description: 'Alex Lopez, de España. Software para aerolíneas y hoteles, liderazgo de equipos y un proyecto empresarial propio.',
+  description: 'Alex López, de España. Software para aerolíneas y hoteles, liderazgo de equipos y un proyecto empresarial propio.',
   skip: 'Ir al contenido',
   menu: { about: 'Sobre mí', experience: 'Experiencia', software: 'Software', find: 'Contacto', sections: 'Secciones', language: 'Idioma', companies: 'Empresas' },
   intro: 'Creo software para aerolíneas y hoteles, y por el camino he liderado un equipo de desarrollo y construido un rig de minería de Ethereum.',
