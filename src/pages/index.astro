@@ -1,59 +1,124 @@
 ---
-import Footer from '../components/Footer.astro';
-import Header from '../components/Header.astro';
-// import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
+import '../styles/fonts.css';
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import photo from '../assets/alex.jpg';
+import { site, person, intro, experience, software, about } from '../data/profile';
 
+const url = Astro.site!.href;
+const mailto = `mailto:${person.email}`;
+const short = (link: string) => link.replace(/^https:\/\/(www\.)?|\/$/g, '');
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: person.name,
+  url,
+  email: mailto,
+  address: { '@type': 'PostalAddress', addressLocality: person.location, addressCountry: 'ES' },
+  sameAs: [person.linkedin, person.github],
+};
 ---
-
 <!doctype html>
 <html lang="en">
-	<head>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>{site.title}</title>
+    <meta name="description" content={site.description} />
+    <meta name="theme-color" content="#0b0d12" />
+    <link rel="canonical" href={url} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={site.title} />
+    <meta property="og:description" content={site.description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/og.png', url).href} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body>
+    <a class="skip" href="#experience">Skip to content</a>
+    <header>
+      <div class="wrap">
+        <a class="brand" href="#intro">{person.shortName}</a>
+        <nav aria-label="Sections">
+          <a href="#experience">Experience</a>
+          {software.length > 0 && <a href="#software">Software</a>}
+          <a href="#about">About</a>
+          <a href="#find">Find me</a>
+        </nav>
+      </div>
+    </header>
 
-			<script>
-			import { supported_langs, default_lang } from '../locales/index';
-			const userLang = (navigator.language || navigator.language || default_lang).slice(0, 2);
+    <main>
+      <div id="intro" class="wrap">
+        <div>
+          <h1>{person.shortName}</h1>
+          <p class="statement">{intro}</p>
+          <p class="ways"><a href={person.linkedin}>LinkedIn</a><a href={person.github}>GitHub</a><a href={mailto}>Email</a></p>
+        </div>
+        <canvas id="portrait" role="img" aria-label="Portrait of Alex drawn with short lines of light"></canvas>
+      </div>
 
-			const langToUse = supported_langs.includes(userLang) ? userLang : default_lang;
+      <section id="experience" class="wrap">
+        <h2>Experience</h2>
+        <div class="experience">
+          <div role="tablist" aria-label="Companies">
+            {experience.map((item, i) => (
+              <button role="tab" id={`tab-${i}`} aria-controls={`panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} data-shape={item.shape}>{item.company}</button>
+            ))}
+          </div>
+          <div class="panels">
+            {experience.map((item, i) => (
+              <div class="panel" role="tabpanel" id={`panel-${i}`} aria-labelledby={`tab-${i}`} data-off={i ? '' : undefined}>
+                <h3>{item.company}</h3>
+                <p class="when">{item.line}</p>
+                {item.text.map((text) => <p>{text}</p>)}
+              </div>
+            ))}
+          </div>
+          <canvas id="drawing" aria-hidden="true"></canvas>
+        </div>
+      </section>
 
-			if (!window.location.pathname.startsWith(`/${langToUse}/`)) {
-				window.location.replace(`/${langToUse}/`);
-			}
-		</script>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<h1>🧑‍🚀 Hello, Astronaut!</h1>
-			<p>
-				Welcome to the official <a href="https://astro.build/">Astro</a> blog starter template. This
-				template serves as a lightweight, minimally-styled starting point for anyone looking to build
-				a personal website, blog, or portfolio with Astro.
-			</p>
-			<p>
-				This template comes with a few integrations already configured in your
-				<code>astro.config.mjs</code> file. You can customize your setup with
-				<a href="https://astro.build/integrations">Astro Integrations</a> to add tools like Tailwind,
-				React, or Vue to your project.
-			</p>
-			<p>Here are a few ideas on how to get started with the template:</p>
-			<ul>
-				<li>Edit this page in <code>src/pages/index.astro</code></li>
-				<li>Edit the site header items in <code>src/components/Header.astro</code></li>
-				<li>Add your name to the footer in <code>src/components/Footer.astro</code></li>
-				<li>Check out the included blog posts in <code>src/content/blog/</code></li>
-				<li>Customize the blog post page layout in <code>src/layouts/BlogPost.astro</code></li>
-			</ul>
-			<p>
-				Have fun! If you get stuck, remember to
-				<a href="https://docs.astro.build/">read the docs</a>
-				or <a href="https://astro.build/chat">join us on Discord</a> to ask questions.
-			</p>
-			<p>
-				Looking for a blog template with a bit more personality? Check out
-				<a href="https://github.com/Charca/astro-blog-template">astro-blog-template</a>
-				by <a href="https://twitter.com/Charca">Maxi Ferreira</a>.
-			</p>
-		</main>
-		<Footer />
-	</body>
+      {software.length > 0 && (
+        <section id="software" class="wrap">
+          <h2>Software</h2>
+          <ul class="software">
+            {software.map((item) => (
+              <li>
+                <h3>{item.name}</h3>
+                <div><p>{item.text}</p><p class="tech">{item.tech}</p></div>
+                <p class="code">{item.links.map(([label, link]) => <a href={link} aria-label={`${item.name}: ${label} on GitHub`}>{label}</a>)}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
+      <section id="about" class="wrap">
+        <div class="about">
+          <Image src={photo} alt="Alex looking out over the hills at sunset" widths={[400, 800, 1100]} sizes="(max-width: 700px) 90vw, 520px" />
+          <div>
+            <h2>About</h2>
+            {about.map((text) => <p>{text}</p>)}
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer id="find">
+      <div class="wrap">
+        <h2>Find me</h2>
+        <ul class="find">
+          <li><a href={person.linkedin}><b>LinkedIn</b><span>{short(person.linkedin)}</span></a></li>
+          <li><a href={person.github}><b>GitHub</b><span>{short(person.github)}</span></a></li>
+          <li><a href={mailto}><b>Email</b><span>{person.email}</span></a></li>
+        </ul>
+        <p class="sign">{person.name}, {person.location}</p>
+      </div>
+    </footer>
+    <script>import '../client/main';</script>
+  </body>
 </html>

@@ -1,62 +1,26 @@
-# Astro Starter Kit: Blog
+# alexlopez.net
+
+Web estática hecha con [Astro](https://astro.build). No necesita servidor ni base de datos.
+
+## Uso
 
 ```sh
-npm create astro@latest -- --template blog
+npm install
+npm run dev      # desarrollo en http://localhost:4321
+npm run build    # genera la web en dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Necesita Node 22.12 o posterior.
 
-Features:
+- **Textos:** `src/data/profile.ts`
+- **Proyectos:** añádelos a la lista `software` de ese mismo archivo. La sección «Software» aparece sola en cuanto hay uno.
+- **Colores y estilos:** `src/styles/global.css`
+- **Foto:** `src/assets/alex.jpg`. Si la cambias, regenera el retrato de la portada con `scripts/portrait.py`.
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and OpenGraph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+## Publicar en Cloudflare
 
-## 🚀 Project Structure
+**Desde GitHub (se publica sola con cada push):** en Cloudflare, Workers & Pages, crea una aplicación a partir de este repositorio. Comando de build: `npm run build`. Comando de deploy: `npx wrangler deploy`.
 
-Inside of your Astro project, you'll see the following folders and files:
+**Desde tu ordenador:** `npm run deploy` y acepta el inicio de sesión.
 
-```text
-├── public/
-├── src/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
-```
-
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
-
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
-
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
-
-Any static assets, like images, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+Después añade `alexlopez.net` como dominio personalizado en los ajustes del proyecto en Cloudflare.
