@@ -7,12 +7,28 @@ const en = {
   portrait: 'Portrait of Alex drawn with short lines of light',
   photo: 'Alex looking out over the hills at sunset',
   cv: 'Download CV',
-  email: 'Email',
   country: 'Spain',
   about: [
     'Software is both my job and something I truly enjoy. Home is Spain, though few things beat working while travelling. My other interests are technology, economics and high-speed sports.',
     'My work brings together code, cloud infrastructure, hardware and the people behind them.',
   ],
+  contact: {
+    cta: 'Let’s work together',
+    title: 'Shall we work together?',
+    lead: 'Get in touch if:',
+    reasons: [
+      'You want to build or improve a website, an online store or a platform.',
+      'You need a hand with AWS, integrations or automation.',
+      'You are looking for someone to join your team.',
+      'You have an idea that needs its technical side, or you are looking for a co-founder.',
+    ],
+    button: 'Tell me your idea',
+    copy: 'Copy email',
+    copied: 'Copied',
+    note: 'Two lines are enough. Expect a reply within 48 hours.',
+    subject: 'Hi Alex, I found you through your website',
+    body: 'What do you need?\n\nWhen do you need it?\n',
+  },
   jobs: {
     nextflow: {
       role: 'Full Stack Developer',

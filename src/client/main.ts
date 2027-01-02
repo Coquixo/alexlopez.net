@@ -45,6 +45,14 @@ document.addEventListener('keydown', (event) => {
   opener.focus();
 });
 
+/* Copy the address, for visitors without a mail app. It stays visible below if copying is refused. */
+const copy = document.querySelector<HTMLButtonElement>('.copy')!;
+copy.addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(copy.dataset.copy!); } catch { return; }
+  copy.classList.add('copied');
+  setTimeout(() => copy.classList.remove('copied'), 2000);
+});
+
 /*
  * Language menu. Every language is its own page, but changing it here only swaps the words, so the
  * portrait, the chosen company and the scroll position stay. The choice lasts for this browser session.

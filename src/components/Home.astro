@@ -12,6 +12,7 @@ const current = languages.find((item) => item.code === lang)!;
 const site = Astro.site!.href;
 const url = new URL(pathOf(lang), site).href;
 const mailto = `mailto:${person.email}`;
+const write = `${mailto}?subject=${encodeURIComponent(t.contact.subject)}&body=${encodeURIComponent(t.contact.body)}`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -80,7 +81,7 @@ const jsonLd = {
           <h1>{person.shortName}</h1>
           <p class="headline">{t.headline}</p>
           <p class="statement">{t.intro}</p>
-          <p class="ways"><a class="button" href={person.cv} download="Alex_Lopez_CV.pdf">{t.cv}</a><span><a href={person.linkedin}>LinkedIn</a><a href={person.github}>GitHub</a><a href={mailto}>{t.email}</a></span></p>
+          <p class="ways"><a class="button" href="#find">{t.contact.cta}</a><span><a href={person.cv} download="Alex_Lopez_CV.pdf">{t.cv}</a><a href={person.linkedin}>LinkedIn</a><a href={person.github}>GitHub</a></span></p>
         </div>
         <canvas id="portrait" role="img" aria-label={t.portrait}></canvas>
       </div>
@@ -135,14 +136,25 @@ const jsonLd = {
 
     <footer id="find">
       <div class="wrap">
-        <h2>{t.menu.find}</h2>
-        <ul>
-          <li><a href={person.linkedin}>LinkedIn</a></li>
-          <li><a href={person.github}>GitHub</a></li>
-          <li><a href={mailto} dir="ltr">{person.email}</a></li>
-          <li><a href={person.cv} download="Alex_Lopez_CV.pdf">{t.cv}</a></li>
+        <h2>{t.contact.title}</h2>
+        <p>{t.contact.lead}</p>
+        <ul class="reasons">
+          {t.contact.reasons.map((reason) => <li>{reason}</li>)}
         </ul>
-        <p><bdi>{person.name}</bdi> · {t.country}</p>
+        <p class="act">
+          <a class="button" href={write}>{t.contact.button}</a>
+          <button class="copy" type="button" data-copy={person.email} aria-live="polite"><span class="idle">{t.contact.copy}</span><span class="done">{t.contact.copied}</span></button>
+        </p>
+        <p class="note">{t.contact.note}</p>
+        <div class="foot">
+          <ul>
+            <li><a href={person.linkedin}>LinkedIn</a></li>
+            <li><a href={person.github}>GitHub</a></li>
+            <li><a href={mailto} dir="ltr">{person.email}</a></li>
+            <li><a href={person.cv} download="Alex_Lopez_CV.pdf">{t.cv}</a></li>
+          </ul>
+          <p><bdi>{person.name}</bdi> · {t.country}</p>
+        </div>
       </div>
     </footer>
     <script>import '../client/main';</script>
