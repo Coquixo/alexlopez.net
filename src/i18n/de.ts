@@ -20,7 +20,7 @@ const de: Texts = {
       role: 'Full-Stack-Entwickler',
       line: 'Software für Fluggesellschaften, seit Dezember 2025',
       text: [
-        'Bei The Next Flow entwickle ich den Onlineshop einer Fluggesellschaft und ihren Buchungsprozess, von den Seiten für die Reisenden bis zu den Diensten dahinter.',
+        'Bei The Next Flow entwickle ich Software für Fluggesellschaften, vor allem einen Onlineshop und seinen Buchungsprozess, von den Seiten für die Reisenden bis zu den Diensten dahinter.',
         'Ein großer Teil der Arbeit besteht darin, verschiedene Systeme miteinander zu verbinden. Dazu gehört, Anbieter von Flugdaten anzubinden, Buchungen, Flüge und Verfügbarkeiten in unserer eigenen Datenbank zu halten und Flugdaten an Metasuchmaschinen zu liefern. Alles läuft auf AWS.',
         'Zu meiner Arbeit gehören auch Webanalyse mit Google Analytics und Google Tag Manager, automatisierte E-Mails und die Prüfung der Codequalität mit Sonar.',
       ],
@@ -35,7 +35,7 @@ const de: Texts = {
     },
     mjolnir: {
       role: 'Mitgründer',
-      line: 'Ethereum-Mining, mit zwei Partnern',
+      line: 'Ethereum-Mining mit zwei Partnern, 2021 bis 2022',
       text: ['Mjölnir Capital war ein Unternehmen mit zwei Partnern, benannt nach Thors Hammer. Unser Ziel war es, Ethereum zu schürfen, und dafür habe ich mein eigenes Mining-Rig gebaut.'],
     },
     kinexio: {
