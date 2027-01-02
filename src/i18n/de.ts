@@ -4,6 +4,7 @@ const de: Texts = {
   description: 'Alex López aus Spanien. Software für Fluggesellschaften und Hotels, Teamleitung und ein eigenes Unternehmen.',
   skip: 'Zum Inhalt springen',
   menu: { about: 'Über mich', experience: 'Erfahrung', software: 'Software', find: 'Kontakt', sections: 'Abschnitte', language: 'Sprache', companies: 'Unternehmen' },
+  headline: 'Full-Stack-Entwickler · AWS Cloud',
   intro: 'Ich entwickle Software für Fluggesellschaften und Hotels und habe auf diesem Weg auch ein Entwicklungsteam geleitet und ein Ethereum-Mining-Rig gebaut.',
   portrait: 'Porträt von Alex, gezeichnet aus kurzen Lichtstrichen',
   photo: 'Alex blickt bei Sonnenuntergang über die Hügel',
@@ -21,6 +22,7 @@ const de: Texts = {
       text: [
         'Bei The Next Flow entwickle ich den Onlineshop einer Fluggesellschaft und ihren Buchungsprozess, von den Seiten für die Reisenden bis zu den Diensten dahinter.',
         'Ein großer Teil der Arbeit besteht darin, verschiedene Systeme miteinander zu verbinden. Dazu gehört, Anbieter von Flugdaten anzubinden, Buchungen, Flüge und Verfügbarkeiten in unserer eigenen Datenbank zu halten und Flugdaten an Metasuchmaschinen zu liefern. Alles läuft auf AWS.',
+        'Zu meiner Arbeit gehören auch Webanalyse mit Google Analytics und Google Tag Manager, automatisierte E-Mails und die Prüfung der Codequalität mit Sonar.',
       ],
     },
     hotelinking: {

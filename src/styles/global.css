@@ -50,7 +50,8 @@ nav { display: flex; gap: 30px; margin-inline-start: auto; }
 /* Intro */
 #intro { min-height: min(100svh, 900px); padding-top: 64px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: center; }
 h1 { font-size: clamp(50px, 7.2vw, 92px); line-height: 1; white-space: nowrap; }
-.statement { margin-top: 26px; max-width: 26em; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.45; }
+.headline { margin-top: 18px; color: var(--ice); font: 500 clamp(19px, 1.9vw, 25px)/1.3 var(--head); }
+.statement { margin-top: 20px; max-width: 26em; font-size: clamp(20px, 1.9vw, 25px); line-height: 1.45; }
 .ways { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; margin-top: 34px; }
 .ways span { display: flex; flex-wrap: wrap; gap: 0 30px; }
 .ways a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; white-space: nowrap; }
@@ -137,9 +138,10 @@ footer p { margin-inline-start: auto; font-size: 16px; }
   html:not(.js) nav { gap: 14px; }
   html:not(.js) .brand { display: none; }
   #intro { grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: center; padding-block: 76px 24px; min-height: 100svh; }
-  #portrait { order: -1; width: max(140px, min(100%, 38svh, 100svh - 480px)); justify-self: center; }
+  #portrait { order: -1; width: max(140px, min(100%, 38svh, 100svh - 515px)); justify-self: center; }
   h1 { font-size: clamp(46px, 15vw, 72px); }
-  .statement { margin-top: 18px; }
+  .headline { margin-top: 12px; }
+  .statement { margin-top: 12px; }
   .ways { margin-top: 20px; gap: 6px 30px; }
   a.button { width: 100%; justify-content: center; text-align: center; white-space: normal; line-height: 1.3; margin-bottom: 4px; }
   section { padding-top: 100px; }
@@ -166,7 +168,8 @@ footer p { margin-inline-start: auto; font-size: 16px; }
   #intro { grid-template-columns: minmax(0, 1fr) auto; gap: 28px; align-content: center; min-height: 100svh; padding-block: 60px 12px; }
   #portrait { order: 0; width: min(36vw, 72svh); }
   h1 { font-size: clamp(36px, 11svh, 56px); }
-  .statement { margin-top: 12px; font-size: 18px; }
+  .headline { margin-top: 6px; font-size: 18px; }
+  .statement { margin-top: 8px; font-size: 18px; }
   .ways { margin-top: 14px; gap: 4px 30px; }
   a.button { width: auto; min-height: 44px; margin: 0; }
 }

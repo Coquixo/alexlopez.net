@@ -2,6 +2,7 @@ const en = {
   description: 'Alex López, from Spain. Software for airlines and hotels, team leadership and a venture of his own.',
   skip: 'Skip to content',
   menu: { about: 'About', experience: 'Experience', software: 'Software', find: 'Find me', sections: 'Sections', language: 'Language', companies: 'Companies' },
+  headline: 'Full Stack Developer · AWS Cloud',
   intro: 'I build software for airlines and hotels. Along the way, I have led a development team and built an Ethereum mining rig.',
   portrait: 'Portrait of Alex drawn with short lines of light',
   photo: 'Alex looking out over the hills at sunset',
@@ -19,6 +20,7 @@ const en = {
       text: [
         'At The Next Flow, I develop an airline’s online store and its booking flow, from the pages travellers use to the services behind them.',
         'A good part of the job is making different systems talk to each other. That includes integrating flight content providers, keeping bookings, flights and availability in our own database, and sending flight data to metasearch engines. Everything runs on AWS.',
+        'My work also covers web analytics with Google Analytics and Google Tag Manager, automated emails, and code quality checks with Sonar.',
       ],
     },
     hotelinking: {
