@@ -4,6 +4,7 @@ const zh: Texts = {
   description: 'Alex López，来自西班牙。为航空公司和酒店开发软件，带领过开发团队，也曾与合伙人共同创业。',
   skip: '跳到正文',
   menu: { about: '关于我', experience: '经历', software: '软件项目', find: '联系我', sections: '页面导航', language: '语言', companies: '公司' },
+  headline: '全栈开发工程师 · AWS Cloud',
   intro: '我为航空公司和酒店开发软件，一路走来也带领过开发团队，并搭建了以太坊矿机。',
   portrait: '由短光线组成的 Alex 肖像',
   photo: '日落时分，Alex 眺望远处的山丘',
@@ -19,8 +20,9 @@ const zh: Texts = {
       role: '全栈开发工程师',
       line: '航空软件，2025 年 12 月至今',
       text: [
-        '在 The Next Flow，我负责开发一家航空公司的在线商城和预订流程，从旅客使用的页面到背后的服务。',
+        '在 The Next Flow，我为航空公司开发软件，主要是在线商城及其预订流程，从旅客使用的页面到背后的服务。',
         '其中很大一部分工作是让不同的系统互相沟通：对接航班内容供应商，将预订、航班和余票信息保存在我们自己的数据库中，并向元搜索引擎提供航班数据。这一切都运行在 AWS 上。',
+        '我的工作还包括使用 Google Analytics 和 Google Tag Manager 进行网站分析、自动化邮件发送，以及使用 Sonar 检查代码质量。',
       ],
     },
     hotelinking: {
@@ -33,7 +35,7 @@ const zh: Texts = {
     },
     mjolnir: {
       role: '联合创始人',
-      line: '以太坊挖矿，与两位合伙人',
+      line: '与两位合伙人进行以太坊挖矿，2021 年至 2022 年',
       text: ['Mjölnir Capital 是与两位合伙人共同创办的事业，名字取自雷神托尔之锤。我们的目标是挖掘以太坊，为此我亲手搭建了自己的矿机。'],
     },
     kinexio: {

@@ -4,6 +4,7 @@ const es: Texts = {
   description: 'Alex López, de España. Software para aerolíneas y hoteles, liderazgo de equipos y un proyecto empresarial propio.',
   skip: 'Ir al contenido',
   menu: { about: 'Sobre mí', experience: 'Experiencia', software: 'Software', find: 'Contacto', sections: 'Secciones', language: 'Idioma', companies: 'Empresas' },
+  headline: 'Desarrollador full stack · AWS Cloud',
   intro: 'Creo software para aerolíneas y hoteles, y por el camino he liderado un equipo de desarrollo y construido un rig de minería de Ethereum.',
   portrait: 'Retrato de Alex dibujado con pequeñas líneas de luz',
   photo: 'Alex mirando las colinas al atardecer',
@@ -19,8 +20,9 @@ const es: Texts = {
       role: 'Desarrollador full stack',
       line: 'Software para aerolíneas, desde diciembre de 2025',
       text: [
-        'En The Next Flow desarrollo la tienda online de una aerolínea y su flujo de reserva, desde las páginas que usan los viajeros hasta los servicios que hay detrás.',
+        'En The Next Flow desarrollo software para aerolíneas, sobre todo una tienda online y su flujo de reserva, desde las páginas que usan los viajeros hasta los servicios que hay detrás.',
         'Buena parte del trabajo es lograr que sistemas distintos se entiendan. Eso incluye integrar proveedores de contenido de vuelos, guardar reservas, vuelos y disponibilidad en nuestra propia base de datos y enviar datos de vuelos a metabuscadores. Todo funciona sobre AWS.',
+        'También me ocupo de la analítica web con Google Analytics y Google Tag Manager, de los correos automatizados y de la calidad del código con Sonar.',
       ],
     },
     hotelinking: {
@@ -33,7 +35,7 @@ const es: Texts = {
     },
     mjolnir: {
       role: 'Cofundador',
-      line: 'Minería de Ethereum, con dos socios',
+      line: 'Minería de Ethereum con dos socios, de 2021 a 2022',
       text: ['Mjölnir Capital fue una sociedad con dos socios, con el nombre del martillo de Thor. El objetivo era minar Ethereum, y para eso construí mi propio rig de minería.'],
     },
     kinexio: {
