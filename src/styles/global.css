@@ -101,13 +101,25 @@ h3 { font-size: clamp(25px, 2.4vw, 31px); }
 .about p { font-size: clamp(20px, 1.8vw, 23px); line-height: 1.55; }
 .about p + p { margin-top: 20px; }
 
-/* Find me */
+/* Contact */
 footer { margin-top: 130px; background: var(--raised); }
-footer .wrap { padding-block: 36px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 40px; }
-footer h2 { margin: 0; font-size: 24px; }
-footer ul { display: flex; flex-wrap: wrap; gap: 0 30px; }
-footer li a { display: inline-flex; align-items: center; min-height: 44px; }
-footer p { margin-inline-start: auto; font-size: 16px; }
+footer .wrap { padding-block: 72px 28px; }
+footer h2 { margin: 0 0 24px; font-size: clamp(34px, 4vw, 50px); }
+.reasons { display: grid; gap: 8px; margin-top: 14px; max-width: 46em; }
+.reasons li { position: relative; padding-inline-start: 26px; }
+.reasons li::before { content: ''; position: absolute; inset-inline-start: 0; top: .75em; width: 12px; height: 2px; background: var(--ice); }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 30px; margin-top: 32px; }
+.act .button { display: inline-flex; align-items: center; min-height: 50px; font-weight: 600; }
+.copy { appearance: none; min-height: 44px; padding: 0; border: 0; background: none; color: var(--white); font: 600 1em Barlow, system-ui, sans-serif; text-decoration: underline var(--ice) 1px; text-underline-offset: 6px; cursor: pointer; }
+:lang(zh) .copy { font-family: Barlow, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans SC', sans-serif; }
+:lang(ar) .copy { font-family: Barlow, 'IBM Plex Sans Arabic', 'Segoe UI', sans-serif; }
+.copy:hover { color: var(--ice); }
+.copy:not(.copied) .done, .copy.copied .idle, html:not(.js) .copy { display: none; }
+.note { margin-top: 14px; font-size: 17px; }
+.foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 40px; margin-top: 48px; padding-top: 14px; border-top: 1px solid var(--line); }
+.foot ul { display: flex; flex-wrap: wrap; gap: 0 30px; }
+.foot li a { display: inline-flex; align-items: center; min-height: 44px; }
+.foot p { margin-inline-start: auto; font-size: 16px; }
 
 .lost { min-height: 100svh; display: grid; place-content: center; justify-items: start; gap: 20px; padding: 28px; }
 .lost h1 { font-size: clamp(32px, 7vw, 64px); }
@@ -138,7 +150,7 @@ footer p { margin-inline-start: auto; font-size: 16px; }
   html:not(.js) nav { gap: 14px; }
   html:not(.js) .brand { display: none; }
   #intro { grid-template-columns: minmax(0, 1fr); gap: 28px; align-content: center; padding-block: 76px 24px; min-height: 100svh; }
-  #portrait { order: -1; width: max(140px, min(100%, 38svh, 100svh - 515px)); justify-self: center; }
+  #portrait { order: -1; width: max(140px, min(100%, 38svh, 100svh - 555px)); justify-self: center; }
   h1 { font-size: clamp(46px, 15vw, 72px); }
   .headline { margin-top: 12px; }
   .statement { margin-top: 12px; }
@@ -157,7 +169,9 @@ footer p { margin-inline-start: auto; font-size: 16px; }
   .about h2 { margin-bottom: 20px; }
   .code { justify-content: flex-start; }
   footer { margin-top: 90px; }
-  footer p { margin-inline-start: 0; }
+  footer .wrap { padding-block: 52px 24px; }
+  .act { justify-content: center; }
+  .foot p { margin-inline-start: 0; }
 }
 @media (max-width: 540px) {
   .about { grid-template-columns: minmax(0, 1fr); gap: 40px; }

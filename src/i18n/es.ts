@@ -9,12 +9,28 @@ const es: Texts = {
   portrait: 'Retrato de Alex dibujado con pequeñas líneas de luz',
   photo: 'Alex mirando las colinas al atardecer',
   cv: 'Descargar CV (en inglés)',
-  email: 'Correo',
   country: 'España',
   about: [
     'El software es mi trabajo y también algo que disfruto de verdad. Mi casa está en España, aunque pocas cosas superan trabajar viajando. Mis otros intereses son la tecnología, la economía y los deportes de velocidad.',
     'Mi trabajo une el código, la infraestructura en la nube, el hardware y las personas que hay detrás.',
   ],
+  contact: {
+    cta: 'Trabajemos juntos',
+    title: '¿Trabajamos juntos?',
+    lead: 'Escríbeme si:',
+    reasons: [
+      'Quieres crear o mejorar una web, una tienda online o una plataforma.',
+      'Necesitas ayuda con AWS, integraciones o automatizaciones.',
+      'Buscas a alguien para tu equipo.',
+      'Tienes una idea y te falta la parte técnica, o buscas un cofundador.',
+    ],
+    button: 'Cuéntame tu idea',
+    copy: 'Copiar correo',
+    copied: 'Copiado',
+    note: 'Con dos líneas me basta. Respondo en 48 horas.',
+    subject: 'Hola Alex, vengo de tu web',
+    body: '¿Qué necesitas?\n\n¿Para cuándo?\n',
+  },
   jobs: {
     nextflow: {
       role: 'Desarrollador full stack',

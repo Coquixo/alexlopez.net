@@ -9,12 +9,28 @@ const de: Texts = {
   portrait: 'Porträt von Alex, gezeichnet aus kurzen Lichtstrichen',
   photo: 'Alex blickt bei Sonnenuntergang über die Hügel',
   cv: 'Lebenslauf (Englisch)',
-  email: 'E-Mail',
   country: 'Spanien',
   about: [
     'Software ist mein Beruf und macht mir zugleich richtig Freude. Zu Hause bin ich in Spanien, doch kaum etwas ist schöner, als auf Reisen zu arbeiten. Meine weiteren Interessen sind Technologie, Wirtschaft und Geschwindigkeitssport.',
     'Meine Arbeit verbindet Code, Cloud-Infrastruktur, Hardware und die Menschen dahinter.',
   ],
+  contact: {
+    cta: 'Lass uns zusammenarbeiten',
+    title: 'Arbeiten wir zusammen?',
+    lead: 'Schreib mir, wenn:',
+    reasons: [
+      'du eine Website, einen Onlineshop oder eine Plattform aufbauen oder verbessern möchtest.',
+      'du Unterstützung bei AWS, Integrationen oder Automatisierung brauchst.',
+      'du jemanden für dein Team suchst.',
+      'du eine Idee hast, der noch die technische Seite fehlt, oder einen Mitgründer suchst.',
+    ],
+    button: 'Erzähl mir deine Idee',
+    copy: 'E-Mail kopieren',
+    copied: 'Kopiert',
+    note: 'Zwei Zeilen genügen. Antwort innerhalb von 48 Stunden.',
+    subject: 'Hallo Alex, ich komme von deiner Website',
+    body: 'Was brauchst du?\n\nBis wann?\n',
+  },
   jobs: {
     nextflow: {
       role: 'Full-Stack-Entwickler',
